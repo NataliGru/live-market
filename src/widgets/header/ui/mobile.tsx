@@ -35,7 +35,7 @@ export const Mobile = () => {
           />
 
           <SheetContent className='bg-background w-screen! max-w-none! p-5 sm:max-w-none! lg:p-10'>
-            <SheetTitle className='sr-only'>Navigation menu</SheetTitle>
+            <SheetTitle className='sr-only'>Navigation mobile menu</SheetTitle>
             <SheetHeader className='bg-surface text-text-primary rounded-card border-border flex flex-row items-center justify-between gap-3 border-[0.5] p-3 lg:p-5'>
               <SheetClose
                 render={<LogoSection role='link' />}

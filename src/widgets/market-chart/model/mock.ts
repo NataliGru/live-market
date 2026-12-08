@@ -1,6 +1,7 @@
+import { MOCK_BTC_QUOTE } from '@/entities/market/model/mock-btc-quote';
 import { MarketChartData } from '@/entities/market/model/types';
 
-const CURRENT_PRICE = 67421.32;
+const CURRENT_PRICE = MOCK_BTC_QUOTE.price;
 const START_PRICE = 66900;
 
 const POINT_COUNT = 60;
@@ -41,7 +42,7 @@ export const MOCK_MARKET_CHART: MarketChartData = {
   iconUrl: '/market-icons/BTC.svg',
   currency: 'USDT',
   price: CURRENT_PRICE,
-  changePercentDaily: 2.14,
+  changePercentDaily: MOCK_BTC_QUOTE.changePercent,
   interval: '1m',
   streamStatus: 'connected',
   chartData: generateChartData(),

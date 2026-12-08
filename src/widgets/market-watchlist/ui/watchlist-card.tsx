@@ -2,13 +2,12 @@
 import Image from 'next/image';
 
 import { MarketPair } from '@/entities/market/model/types';
-import { cn, getFormattedPrice } from '@/shared';
+import { cn, getFormattedPercentChange, getFormattedPrice } from '@/shared';
 
 import { WatchlistCardChart } from './watchlist-card-chart';
 
 interface WatchlistCardProps {
   watchlistItem: MarketPair;
-  isSelected?: boolean;
 }
 export const WatchlistCard = ({ watchlistItem }: WatchlistCardProps) => {
   const isPositive = watchlistItem.changePercent > 0;
@@ -45,15 +44,19 @@ export const WatchlistCard = ({ watchlistItem }: WatchlistCardProps) => {
         <p
           className={cn(
             'text-xs font-medium',
-            isPositive ? 'text-success' : 'text-danger',
+            isPositive && 'text-success',
+            watchlistItem.changePercent < 0 && 'text-danger',
+            watchlistItem.changePercent === 0 && 'text-text-secondary',
           )}
         >
-          {watchlistItem.changePercent > 0 ? '+' : ''}
-          {watchlistItem.changePercent.toFixed(2)}%
+          {getFormattedPercentChange(watchlistItem.changePercent)}
         </p>
       </div>
 
-      <WatchlistCardChart prices={prices} isPositive={isPositive} />
+      <WatchlistCardChart
+        prices={prices}
+        changePercent={watchlistItem.changePercent}
+      />
     </li>
   );
 };

@@ -1,24 +1,28 @@
+import { MOCK_BTC_QUOTE } from '@/entities/market/model/mock-btc-quote';
 export const MOCK_LIVE_STATS = {
   symbol: 'BTCUSDT',
   currency: 'USDT',
   stats: [
     {
       title: 'Current Price',
-      value: 67421.32,
+      value: MOCK_BTC_QUOTE.price,
+      format: 'price',
       currency: 'USDT',
     },
     {
       title: '24h Change',
-      value: 2.14,
-      shouldBeColored: true,
+      value: MOCK_BTC_QUOTE.changePercent,
+      format: 'percent',
     },
     {
       title: 'Session High',
       value: 67892.14,
+      format: 'price',
     },
     {
       title: 'Session Low',
       value: 66792.32,
+      format: 'price',
     },
     {
       title: 'Event Rate',
@@ -29,4 +33,4 @@ export const MOCK_LIVE_STATS = {
       value: '14:50:32',
     },
   ],
-};
+} as const;

@@ -1,5 +1,6 @@
 import { SlidersVertical } from 'lucide-react';
 
+import { MOCK_RECENT_TRADES } from '../model/mock';
 import { TradesTable } from './trades-table';
 
 interface RecentTradesProps {
@@ -17,7 +18,7 @@ export const RecentTrades = ({ tradePair }: RecentTradesProps) => {
         <p className='text-text-secondary self-end'>{tradePair}</p>
       </div>
 
-      <TradesTable />
+      <TradesTable trades={MOCK_RECENT_TRADES} />
     </section>
   );
 };

@@ -17,11 +17,11 @@ import { getFormattedPrice, getFormattedTime } from '@/shared';
 const axisLine = { stroke: 'var(--border)' };
 const axisTick = { fill: 'var(--text-secondary)', fontSize: 11 };
 
-interface MarketChartChartProps {
+interface MarketChartGraphProps {
   chartPoints: ChartPoint[];
 }
 
-export const MarketChartChart = ({ chartPoints }: MarketChartChartProps) => {
+export const MarketChartGraph = ({ chartPoints }: MarketChartGraphProps) => {
   const gradientId = useId();
   const lastPoint = chartPoints.at(-1);
 

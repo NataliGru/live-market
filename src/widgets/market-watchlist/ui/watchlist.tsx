@@ -1,3 +1,4 @@
+import { MOCK_MARKET_PAIRS } from '../model/mock';
 import { WatchlistList } from './watchlist-list';
 
 export const Watchlist = () => {
@@ -7,7 +8,7 @@ export const Watchlist = () => {
         Watchlist
       </h3>
 
-      <WatchlistList />
+      <WatchlistList pairs={MOCK_MARKET_PAIRS} />
     </section>
   );
 };

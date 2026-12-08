@@ -1,13 +1,21 @@
 import { ChartNoAxesCombined } from 'lucide-react';
+import type { ComponentProps } from 'react';
 
-import { Link } from '@/shared';
+import { cn, Link } from '@/shared';
 import { Links } from '@/shared/settings';
 
-export const LogoSection = () => {
+export const LogoSection = ({
+  className,
+  ...linkProps
+}: Omit<ComponentProps<typeof Link>, 'href' | 'children'>) => {
   return (
     <Link
       href={Links.index}
-      className='transition-all-300 flex flex-row items-center gap-3 hover:scale-105'
+      {...linkProps}
+      className={cn(
+        'transition-all-300 flex flex-row items-center gap-3 hover:scale-105',
+        className,
+      )}
     >
       <ChartNoAxesCombined className='text-success size-8 sm:size-10 lg:size-12' />
 

@@ -9,19 +9,24 @@ interface PricesData {
 
 interface WatchlistCardChartProps {
   prices: PricesData[];
-  isPositive?: boolean;
+  changePercent: number;
 }
 
 export const WatchlistCardChart = ({
   prices,
-  isPositive,
+  changePercent,
 }: WatchlistCardChartProps) => {
   const id = useId();
 
   const bottomGradientId = `${id}-bottom`;
   const topGradientId = `${id}-top`;
 
-  const color = isPositive ? 'var(--success)' : 'var(--danger)';
+  const color =
+    changePercent > 0
+      ? 'var(--success)'
+      : changePercent < 0
+        ? 'var(--danger)'
+        : 'var(--text-secondary)';
 
   const values = prices.map(({ price }) => price);
 

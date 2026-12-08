@@ -1,5 +1,6 @@
 import { ChartColumnStacked } from 'lucide-react';
 
+import { MOCK_LIVE_STATS } from '../model/mock';
 import { StatsList } from './stats-list';
 
 export const LiveStats = () => {
@@ -11,7 +12,7 @@ export const LiveStats = () => {
         <p className='text-heading-sm lg:text-heading-md'>Live Stats</p>
       </div>
 
-      <StatsList />
+      <StatsList stats={MOCK_LIVE_STATS.stats} />
     </section>
   );
 };

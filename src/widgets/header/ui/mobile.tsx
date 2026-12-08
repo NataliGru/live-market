@@ -1,3 +1,5 @@
+'use client';
+
 import { Menu } from 'lucide-react';
 
 import { ThemeToggle } from '@/features';
@@ -7,6 +9,7 @@ import {
   SheetClose,
   SheetContent,
   SheetHeader,
+  SheetTitle,
   SheetTrigger,
 } from '@/shared/components/ui/sheet';
 
@@ -25,25 +28,30 @@ export const Mobile = () => {
         <Sheet>
           <SheetTrigger
             render={
-              <Button variant='outline'>
-                <Menu />
+              <Button variant='outline' aria-label='Open navigation menu'>
+                <Menu aria-hidden='true' />
               </Button>
             }
           />
 
           <SheetContent className='bg-background w-screen! max-w-none! p-5 sm:max-w-none! lg:p-10'>
+            <SheetTitle className='sr-only'>Navigation menu</SheetTitle>
             <SheetHeader className='bg-surface text-text-primary rounded-card border-border flex flex-row items-center justify-between gap-3 border-[0.5] p-3 lg:p-5'>
-              <SheetClose render={<LogoSection />} nativeButton={false} />
+              <SheetClose
+                render={<LogoSection role='link' />}
+                nativeButton={false}
+              />
               <ThemeToggle />
             </SheetHeader>
 
-            <nav className='r flex flex-col justify-between gap-2'>
+            <nav className='flex flex-col justify-between gap-2'>
               {NAVIGATION_LINKS.items.map((navigationItem) => (
                 <SheetClose
                   key={navigationItem.link}
                   nativeButton={false}
                   render={
                     <NavigationLink
+                      role='link'
                       link={navigationItem.link}
                       label={navigationItem.text}
                       isExternal={navigationItem?.isExternal}

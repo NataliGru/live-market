@@ -54,3 +54,15 @@ export interface RecentTrade {
   quantity: number;
   side: TradeSide;
 }
+
+export type MarketStats = {
+  symbol: MarketSymbol;
+  currency: string;
+  currentPrice: number;
+  changePercent24h: number;
+  highPrice24h: number;
+  lowPrice24h: number;
+  eventsPerSecond: number;
+  totalEventsReceived: number;
+  lastUpdate: number;
+};

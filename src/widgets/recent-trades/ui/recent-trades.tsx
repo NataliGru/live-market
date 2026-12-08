@@ -8,7 +8,7 @@ interface RecentTradesProps {
 
 export const RecentTrades = ({ tradePair }: RecentTradesProps) => {
   return (
-    <section className='bg-surface text-text-primary rounded-card border-border flex flex-col gap-5 border-[0.5] p-3 lg:p-5'>
+    <section className='bg-surface text-text-primary rounded-card border-border flex w-full flex-col gap-5 border-[0.5] p-3 lg:p-5'>
       <div className='flex flex-row gap-3'>
         <SlidersVertical className='text-text-secondary' />
 
